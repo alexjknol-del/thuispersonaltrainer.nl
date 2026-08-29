@@ -100,6 +100,16 @@ img{display:block;max-width:100%;height:auto}
 .s-laag--diep{background:var(--kastanje);color:#e8d9cd}
 .s-laag--diep h2,.s-laag--diep h3{color:var(--creme)}
 .s-laag--diep a{color:var(--abrikoos)}
+/* witte kaarten binnen een donkere laag houden hun eigen kleuren */
+.s-laag--diep .s-partij h3{color:var(--kastanje)}
+.s-laag--diep .s-partij p,.s-laag--diep .s-partij li{color:#33251f}
+.s-laag--diep .s-partij a.s-gaan{color:var(--creme)}
+.s-laag--diep .s-wijzer h3{color:var(--kastanje)}
+.s-laag--diep .s-wijzer__kop h3{color:var(--creme)}
+.s-laag--diep .s-wijzer p,.s-laag--diep .s-wijzer li{color:#33251f}
+.s-laag--diep .s-wijzer__kop p{color:#cdb9ab}
+.s-laag--diep .s-drempel h3{color:var(--kastanje)}
+.s-laag--diep .s-drempel p{color:#33251f}
 
 .s-inleider{max-width:58ch;margin-bottom:38px}
 .s-inleider p{color:var(--grijsbruin);margin-bottom:0}
@@ -230,6 +240,9 @@ img{display:block;max-width:100%;height:auto}
 .s-slot p{max-width:48ch;margin:0 auto 8px;color:#cfbcae}
 .s-slot .s-gaan{background:var(--abrikoos);border-color:var(--abrikoos);color:#2e1c12}
 .s-slot .s-gaan:hover{background:#c9743d;border-color:#c9743d;color:#2e1c12}
+/* de open variant blijft doorzichtig, anders staat lichte tekst op abrikoos */
+.s-slot .s-gaan--open{background:transparent;border-color:rgba(255,255,255,.5);color:var(--creme)}
+.s-slot .s-gaan--open:hover{background:rgba(255,255,255,.12);border-color:#fff;color:var(--creme)}
 
 /* --- voet --- */
 .s-voet{background:var(--creme-warm);border-top:1px solid var(--lijn);padding:44px 0 22px;font-size:.94rem;color:var(--grijsbruin)}

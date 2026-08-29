@@ -85,10 +85,10 @@ def pagina(bestand, titel, omschrijving, inhoud, diepte=0, extra_body=""):
 <section class="s-slot">
   <div class="s-hof">
     <h2>Er hoeft nog niets te veranderen</h2>
-    <p>Een kennismaking is vrijblijvend en kost je drie kwartier. Daarna weet je waar je staat en of het iets voor je is. Meer verplicht het niet.</p>
+    <p>Een kennismaking met proefles is vrijblijvend en kost je een halfuur. Daarna weet je waar je staat en of het iets voor je is. Meer verplicht het niet.</p>
     <div class="s-gaan-rij" style="justify-content:center">
       <a class="s-gaan" href="{op}aanbieders.html">Naar de aanbieders</a>
-      <a class="s-gaan s-gaan--open" href="{op}drempels.html" style="border-color:rgba(255,255,255,.35);color:#fdf8f3">Eerst de drempels</a>
+      <a class="s-gaan s-gaan--open" href="{op}drempels.html">Eerst de drempels</a>
     </div>
   </div>
 </section>
@@ -675,7 +675,7 @@ VERHALEN = [
 </ul>
 
 <h2>Hoe je het uitprobeert</h2>
-<p>Vraag of de kennismaking met zijn tweeën kan. In drie kwartier zie je meteen of het niveauverschil te overbruggen is, en de trainer zegt daar in de regel eerlijk iets over. Blijkt het niet te werken, dan is apart beginnen geen mislukking maar gewoon de betere opzet.</p>
+<p>Vraag of de kennismaking met zijn tweeën kan. In dat halfuur zie je meteen of het niveauverschil te overbruggen is, en de trainer zegt daar in de regel eerlijk iets over. Blijkt het niet te werken, dan is apart beginnen geen mislukking maar gewoon de betere opzet.</p>
 """),
 ]
 
