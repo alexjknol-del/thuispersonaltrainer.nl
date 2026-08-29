@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Bouwt thuispersonaltrainer.nl — invalshoek: beginnen bij nul."""
-import os, html
+import os, html, re
 
 BASIS = os.path.dirname(os.path.abspath(__file__))
 DOMEIN = "https://thuispersonaltrainer.nl"
@@ -60,7 +60,7 @@ def pagina(bestand, titel, omschrijving, inhoud, diepte=0, extra_body=""):
     for pad, label in MENU:
         actief = ' aria-current="page"' if pad == bestand else ""
         nav += f'<a href="{op}{pad}"{actief}>{html.escape(label)}</a>'
-    canoniek = DOMEIN + "/" + ("" if bestand == "index.html" else bestand)
+    canoniek = DOMEIN + "/" + ("" if bestand == "index.html" else bestand[:-5])
     doc = f"""<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -122,8 +122,11 @@ def pagina(bestand, titel, omschrijving, inhoud, diepte=0, extra_body=""):
 </body>
 </html>
 """
+    # interne verwijzingen zonder .html, zie de zustersite
+    doc = re.sub(r'href="([a-z0-9\-]+)\.html"',
+                 lambda m: 'href="/"' if m.group(1) == "index" else 'href="%s"' % m.group(1), doc)
     pad = os.path.join(BASIS, bestand)
-    os.makedirs(os.path.dirname(pad), exist_ok=True)
+    os.makedirs(os.path.dirname(pad) or ".", exist_ok=True)
     open(pad, "w", encoding="utf-8").write(doc)
     return bestand
 
@@ -746,7 +749,7 @@ for a in VERHALEN:
 
 open(os.path.join(BASIS, "robots.txt"), "w", encoding="utf-8").write(
     f"User-agent: *\nAllow: /\n\nSitemap: {DOMEIN}/sitemap.xml\n")
-urls = "".join(f"  <url><loc>{DOMEIN}/{'' if b=='index.html' else b}</loc></url>\n" for b in gemaakt)
+urls = "".join(f"  <url><loc>{DOMEIN}/{'' if b=='index.html' else b[:-5]}</loc></url>\n" for b in gemaakt)
 open(os.path.join(BASIS, "sitemap.xml"), "w", encoding="utf-8").write(
     f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 
@@ -757,7 +760,7 @@ pagina("404.html", "Pagina niet gevonden | Thuis personal trainer", "Deze pagina
     <span class="s-merkje">404</span>
     <h1>Deze pagina bestaat niet</h1>
     <p>Waarschijnlijk een oude link. Via het menu bovenaan kom je overal.</p>
-    <div class="s-gaan-rij" style="justify-content:center"><a class="s-gaan" href="/index.html">Naar de startpagina</a></div>
+    <div class="s-gaan-rij" style="justify-content:center"><a class="s-gaan" href="/">Naar de startpagina</a></div>
   </div>
 </section>
 </main>
